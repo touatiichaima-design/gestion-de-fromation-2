@@ -8,4 +8,4 @@ resources:
   - 04-web.yaml
 images:
   - name: chaimatouati/gestion-formation
-    newTag: 541fc66450215aa4be5f6f1af37aeb399e6e3265
+    newTag: d5309d054c04922bedcf10e519e40f83602beada
