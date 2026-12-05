@@ -33,7 +33,7 @@ Le projet est piloté avec **Scrum**, adapté à une équipe d'une seule dévelo
 | Sprint Review | Fin de chaque sprint | 30 min | Démonstration de l'incrément au Product Owner |
 | Sprint Retrospective | Fin de chaque sprint | 20 min | Ce qui a fonctionné / à améliorer / actions |
 
-Durée d'un sprint : **2 semaines**.
+Chaque sprint a une durée fixe, définie lors du Sprint Planning.
 
 ## 4. Definition of Ready (DoR)
 
@@ -94,22 +94,20 @@ Le Product Backlog est ordonné selon les **dépendances techniques** : chaque s
 5. #12 Migrer les données de Docker Compose vers Kubernetes
 6. #27 Infrastructure as Code avec Terraform (cluster multi-nœuds + application)
 
-**Sprint 5 - Exploitation : HTTPS, supervision, élasticité, sauvegardes**
+**Sprint 5 - Exploitation : HTTPS, supervision, élasticité, sauvegardes, déploiement continu**
 1. #28 Exposition HTTPS avec un Ingress NGINX
 2. #13 Installer Prometheus et Grafana avec Helm
 3. #14 Visualiser CPU et mémoire des pods dans Grafana
 4. #18 Stabiliser la stack de monitoring
 5. #26 Auto-scaling horizontal des pods (HPA) et test de charge
 6. #29 Sauvegarde automatique de PostgreSQL et restauration
+7. #23 Déploiement continu (CD) GitOps vers le cluster avec Argo CD
 
 **Sprint 6 - Rapport et soutenance**
 1. #24 Rédiger le rapport de PFE
 2. #25 Préparer la soutenance et la démonstration
 
-**Product Backlog (hors sprint)**
-- #23 Déploiement continu (CD) vers le cluster : reportée, perspective (GitOps avec Argo CD)
-
-**Total : 29 user stories, 128 story points** (107 livrés). Détail : [backlog.json](backlog.json) et tableau GitHub Projects.
+**Total : 29 user stories, 128 story points** (115 livrés à l'issue du sprint 5). Détail : [backlog.json](backlog.json) et tableau GitHub Projects.
 
 ## 7. Épopées (epics)
 

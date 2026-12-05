@@ -43,7 +43,7 @@ docker compose up -d
 
 ## Gestion de projet : Scrum
 
-Le projet est piloté en **Scrum**, avec 6 sprints de 2 semaines.
+Le projet est piloté en **Scrum**, en 6 sprints.
 - Méthodologie (rôles, cérémonies, Definition of Done) : [docs/scrum/SCRUM.md](docs/scrum/SCRUM.md)
 - Product Backlog : les [issues](https://github.com/touatiichaima-design/gestion-de-fromation-2/issues?q=is%3Aissue)
 - Sprints : les [milestones](https://github.com/touatiichaima-design/gestion-de-fromation-2/milestones?state=all)

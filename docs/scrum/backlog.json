@@ -3,8 +3,6 @@
     {
       "id": 1,
       "title": "Sprint 1 - Fondations : application conteneurisée",
-      "start": "2026-09-14",
-      "due": "2026-09-27",
       "goal": "Disposer d'une application Django configurée par variables d'environnement, connectée à PostgreSQL et lançable en une commande avec Docker Compose.",
       "ordre": [
         "#4",
@@ -16,8 +14,6 @@
     {
       "id": 2,
       "title": "Sprint 2 - Qualité et intégration continue",
-      "start": "2026-09-28",
-      "due": "2026-10-11",
       "goal": "Un dépôt propre et sans secret, un code corrigé et testé, et un pipeline qui teste, construit et publie l'image à chaque push.",
       "ordre": [
         "#6",
@@ -31,8 +27,6 @@
     {
       "id": 3,
       "title": "Sprint 3 - Sécurité DevSecOps et image de production",
-      "start": "2026-10-12",
-      "due": "2026-10-25",
       "goal": "Une image de production analysée par Trivy, sans vulnérabilité connue, durcie, et servie par Gunicorn avec DEBUG=False.",
       "ordre": [
         "#15",
@@ -44,8 +38,6 @@
     {
       "id": 4,
       "title": "Sprint 4 - Orchestration Kubernetes et Infrastructure as Code",
-      "start": "2026-10-26",
-      "due": "2026-11-08",
       "goal": "Déployer la plateforme sur Kubernetes, puis décrire tout le cluster et le déploiement en code avec Terraform.",
       "ordre": [
         "#8",
@@ -58,24 +50,21 @@
     },
     {
       "id": 5,
-      "title": "Sprint 5 - Exploitation : HTTPS, supervision, élasticité, sauvegardes",
-      "start": "2026-11-09",
-      "due": "2026-11-22",
-      "goal": "Exposer la plateforme en HTTPS, la superviser, l'adapter automatiquement à la charge et sécuriser ses données par des sauvegardes.",
+      "title": "Sprint 5 - Exploitation : HTTPS, supervision, élasticité, sauvegardes, déploiement continu",
+      "goal": "Exposer la plateforme en HTTPS, la superviser, l'adapter automatiquement à la charge, sécuriser ses données par des sauvegardes et la mettre à jour automatiquement (déploiement continu GitOps).",
       "ordre": [
         "#28",
         "#13",
         "#14",
         "#18",
         "#26",
-        "#29"
+        "#29",
+        "#23"
       ]
     },
     {
       "id": 6,
       "title": "Sprint 6 - Rapport et soutenance",
-      "start": "2026-11-23",
-      "due": "2026-12-06",
       "goal": "Livrer le rapport final et réussir la démonstration de soutenance.",
       "ordre": [
         "#24",
@@ -537,21 +526,22 @@
       "ordre": 2
     },
     {
-      "sprint": null,
+      "sprint": 5,
       "epic": "ci-cd",
       "prio": "could",
       "pts": 8,
-      "done": false,
-      "title": "Déploiement continu (CD) vers le cluster",
+      "done": true,
+      "title": "Déploiement continu (CD) GitOps vers le cluster avec Argo CD",
       "story": "En tant qu'opérateur, je veux que la nouvelle image soit déployée automatiquement afin de réduire le délai entre le code et la production.",
       "ac": [
         "Le Deployment utilise le tag SHA produit par la CI",
-        "Mise à jour automatique (GitOps Argo CD ou runner auto-hébergé)",
-        "Retour arrière possible avec kubectl rollout undo"
+        "Mise à jour automatique (GitOps avec Argo CD, installé dans le cluster)",
+        "Aucune commande manuelle et aucune interruption de service",
+        "Le cluster n'est pas exposé sur Internet (modèle pull)",
+        "Retour arrière possible par un git revert du commit de déploiement"
       ],
       "issue": 23,
-      "ordre": null,
-      "note": "Reportée : perspective (GitOps avec Argo CD)"
+      "ordre": 7
     }
   ]
 }
