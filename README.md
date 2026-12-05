@@ -48,3 +48,15 @@ Le projet est piloté en **Scrum**, avec 6 sprints de 2 semaines.
 - Product Backlog : les [issues](https://github.com/touatiichaima-design/gestion-de-fromation-2/issues?q=is%3Aissue)
 - Sprints : les [milestones](https://github.com/touatiichaima-design/gestion-de-fromation-2/milestones?state=all)
 - Tableau Scrum : [GitHub Projects](https://github.com/users/touatiichaima-design/projects/1)
+
+## Déploiement continu (GitOps avec Argo CD)
+
+Le pipeline GitHub Actions ne se connecte jamais au cluster :
+
+1. **CI** : tests Django, build de l'image, scan Trivy, push sur Docker Hub (`<image>:<sha du commit>`).
+2. **CD** : le job `deploy-gitops` écrit ce tag dans `k8s/kustomization.yaml` et le commite (`[skip ci]`).
+3. **Argo CD**, installé dans le cluster (`scripts/06-argocd.sh`), surveille le dossier `k8s/` de la branche `main`.
+   Il détecte le nouveau tag et met à jour le Deployment `web` (rolling update, sans coupure).
+
+Le cluster va lui-même chercher les changements dans Git (modèle *pull*) : il n'a pas besoin d'être joignable depuis Internet.
+Interface : `https://<minikube ip>:30443` (utilisateur `admin`, mot de passe affiché par le script).
