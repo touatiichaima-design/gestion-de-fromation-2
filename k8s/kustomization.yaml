@@ -1,0 +1,11 @@
+# Kustomize : ce qu'Argo CD deploie automatiquement (approche GitOps).
+# Seule l'application web est pilotee par Argo CD. La base de donnees, le stockage,
+# l'Ingress, l'HPA et la sauvegarde restent crees par Terraform / kubectl.
+# A chaque nouvelle image, le pipeline CI/CD remplace newTag par l'identifiant du commit.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - 04-web.yaml
+images:
+  - name: chaimatouati/gestion-formation
+    newTag: 4cc2c72434fcb72174076f306b1516e6e11fbdf9

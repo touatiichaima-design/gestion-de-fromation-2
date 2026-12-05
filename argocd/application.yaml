@@ -1,0 +1,30 @@
+# Application Argo CD : synchronise le cluster avec le dossier k8s/ de la branche main.
+# Argo CD tourne DANS le cluster et va lui-meme lire le depot GitHub (modele "pull") :
+# le cluster n'a pas besoin d'etre joignable depuis Internet.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: gestion-formation
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/touatiichaima-design/gestion-de-fromation-2.git
+    targetRevision: main
+    path: k8s
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: formation
+  syncPolicy:
+    automated:
+      prune: false      # ne supprime jamais une ressource automatiquement
+      selfHeal: true    # annule toute modification manuelle faite dans le cluster
+    syncOptions:
+      - RespectIgnoreDifferences=true
+  # Le nombre de pods est decide par l'HPA, pas par Git
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      name: web
+      jsonPointers:
+        - /spec/replicas

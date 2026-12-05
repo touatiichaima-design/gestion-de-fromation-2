@@ -122,3 +122,31 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ github.sha }}
+
+  # ---------- 5. Deploiement continu (GitOps avec Argo CD) ----------
+  # Le pipeline ne se connecte jamais au cluster : il ecrit la nouvelle version
+  # dans k8s/kustomization.yaml. Argo CD, installe dans le cluster, detecte
+  # ce commit et met a jour l'application (rolling update, sans coupure).
+  deploy-gitops:
+    needs: build-scan-push
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Mettre a jour la version de l'image
+        run: |
+          sed -i "s/^\(\s*newTag:\).*/\1 ${GITHUB_SHA}/" k8s/kustomization.yaml
+          git diff
+
+      - name: Publier la nouvelle version (commit GitOps)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add k8s/kustomization.yaml
+          if git diff --cached --quiet; then echo "Rien a deployer"; exit 0; fi
+          git commit -m "deploy: image ${GITHUB_SHA::7} [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

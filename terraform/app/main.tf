@@ -237,9 +237,14 @@ resource "kubernetes_deployment_v1" "web" {
     update = "15m"
   }
 
-  # le nombre de replicas est pilote par l'HPA apres la creation
+  # Apres la creation : le nombre de replicas est pilote par l'HPA,
+  # et la version de l'image par Argo CD (deploiement continu GitOps)
   lifecycle {
-    ignore_changes = [spec[0].replicas]
+    ignore_changes = [
+      spec[0].replicas,
+      spec[0].template[0].spec[0].container[0].image,
+      spec[0].template[0].spec[0].init_container[1].image,
+    ]
   }
 }
 
