@@ -2,6 +2,8 @@
 # - CronJob : pg_dump (format compressé) chaque nuit à 2 h
 # - stockage sur un volume dédié, distinct de celui de la base
 # - rétention : 7 dernières sauvegardes
+# - attend que PostgreSQL soit prêt : si la VM était éteinte à 2 h, la sauvegarde
+#   manquée est rattrapée au démarrage, avant que la base n'accepte les connexions
 # Restauration : scripts/restore-postgres.sh
 apiVersion: v1
 kind: PersistentVolumeClaim
@@ -53,7 +55,11 @@ spec:
               args:
                 - |
                   set -e
+                  # Attente de PostgreSQL (borne par activeDeadlineSeconds : 10 min)
+                  until pg_isready -t 3 >/dev/null 2>&1; do echo "attente de PostgreSQL..."; sleep 5; done
+                  rm -f /backup/*.dump.tmp            # restes de tentatives interrompues
                   F=/backup/${PGDATABASE}_$(date +%Y%m%d_%H%M%S).dump
+                  trap 'rm -f "$F.tmp"' EXIT          # pas de fichier vide en cas d'echec
                   pg_dump --format=custom --no-owner --file="$F.tmp"
                   mv "$F.tmp" "$F"
                   echo "Sauvegarde OK : $F ($(du -h "$F" | cut -f1))"
