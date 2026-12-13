@@ -67,45 +67,45 @@ Le Product Backlog est ordonné selon les **dépendances techniques** : chaque s
 ### Ordre des stories dans chaque sprint
 
 **Sprint 1 - Fondations : application conteneurisée**
-1. #4 Externaliser la configuration dans des variables d'environnement
-2. #2 Migrer la base de données de SQLite vers PostgreSQL
-3. #1 Conteneuriser l'application Django
-4. #3 Orchestrer l'environnement local avec Docker Compose
+1. US-01 (#4) Externaliser la configuration dans des variables d'environnement
+2. US-02 (#2) Migrer la base de données de SQLite vers PostgreSQL
+3. US-03 (#1) Conteneuriser l'application Django
+4. US-04 (#3) Orchestrer l'environnement local avec Docker Compose
 
 **Sprint 2 - Qualité et intégration continue**
-1. #6 Nettoyer le dépôt Git et purger les secrets de l'historique
-2. #20 Retirer les données personnelles des médias de démonstration
-3. #19 Bug : création d'une formation impossible si le nom dépasse 17 caractères
-4. #22 Ajouter des tests automatisés Django au pipeline
-5. #5 Publier l'image sur Docker Hub
-6. #7 Mettre en place le pipeline CI/CD GitHub Actions
+1. US-05 (#6) Nettoyer le dépôt Git et purger les secrets de l'historique
+2. US-06 (#20) Retirer les données personnelles des médias de démonstration
+3. US-07 (#19) Bug : création d'une formation impossible si le nom dépasse 17 caractères
+4. US-08 (#22) Ajouter des tests automatisés Django au pipeline
+5. US-09 (#5) Publier l'image sur Docker Hub
+6. US-10 (#7) Mettre en place le pipeline CI/CD GitHub Actions
 
 **Sprint 3 - Sécurité DevSecOps et image de production**
-1. #15 Scanner l'image Docker avec Trivy dans le pipeline
-2. #16 Corriger les vulnérabilités détectées par Trivy
-3. #17 Durcir l'image Docker
-4. #21 Servir l'application avec Gunicorn et DEBUG=False
+1. US-11 (#15) Scanner l'image Docker avec Trivy dans le pipeline
+2. US-12 (#16) Corriger les vulnérabilités détectées par Trivy
+3. US-13 (#17) Durcir l'image Docker
+4. US-14 (#21) Servir l'application avec Gunicorn et DEBUG=False
 
 **Sprint 4 - Orchestration Kubernetes et Infrastructure as Code**
-1. #8 Installer le cluster Kubernetes Minikube
-2. #9 Écrire les manifestes de configuration (Namespace, ConfigMap, Secret, PVC)
-3. #10 Déployer PostgreSQL sur Kubernetes
-4. #11 Déployer l'application web avec 2 replicas
-5. #12 Migrer les données de Docker Compose vers Kubernetes
-6. #27 Infrastructure as Code avec Terraform (cluster multi-nœuds + application)
+1. US-15 (#8) Installer le cluster Kubernetes Minikube
+2. US-16 (#9) Écrire les manifestes de configuration (Namespace, ConfigMap, Secret, PVC)
+3. US-17 (#10) Déployer PostgreSQL sur Kubernetes
+4. US-18 (#11) Déployer l'application web avec 2 replicas
+5. US-19 (#12) Migrer les données de Docker Compose vers Kubernetes
+6. US-20 (#27) Infrastructure as Code avec Terraform (cluster multi-nœuds + application)
 
 **Sprint 5 - Exploitation : HTTPS, supervision, élasticité, sauvegardes, déploiement continu**
-1. #28 Exposition HTTPS avec un Ingress NGINX
-2. #13 Installer Prometheus et Grafana avec Helm
-3. #14 Visualiser CPU et mémoire des pods dans Grafana
-4. #18 Stabiliser la stack de monitoring
-5. #26 Auto-scaling horizontal des pods (HPA) et test de charge
-6. #29 Sauvegarde automatique de PostgreSQL et restauration
-7. #23 Déploiement continu (CD) GitOps vers le cluster avec Argo CD
+1. US-21 (#28) Exposition HTTPS avec un Ingress NGINX
+2. US-22 (#13) Installer Prometheus et Grafana avec Helm
+3. US-23 (#14) Visualiser CPU et mémoire des pods dans Grafana
+4. US-24 (#18) Stabiliser la stack de monitoring
+5. US-25 (#26) Auto-scaling horizontal des pods (HPA) et test de charge
+6. US-26 (#29) Sauvegarde automatique de PostgreSQL et restauration
+7. US-27 (#23) Déploiement continu (CD) GitOps vers le cluster avec Argo CD
 
 **Sprint 6 - Rapport et soutenance**
-1. #24 Rédiger le rapport de PFE
-2. #25 Préparer la soutenance et la démonstration
+1. US-28 (#24) Rédiger le rapport de PFE
+2. US-29 (#25) Préparer la soutenance et la démonstration
 
 **Total : 29 user stories, 128 story points** (115 livrés à l'issue du sprint 5). Détail : [backlog.json](backlog.json) et tableau GitHub Projects.
 
