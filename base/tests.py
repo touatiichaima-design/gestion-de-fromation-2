@@ -106,8 +106,7 @@ class InscriptionFormationTests(TestCase):
 
     def test_pages_connectees(self):
         f = make_formation(self.formateur)
-        for url in [reverse("home"), reverse("formateur-list"), reverse("create_formation"),
-                    reverse("formation", args=[f.slug])]:
+        for url in [reverse("home"), reverse("formation", args=[f.slug])]:
             self.assertEqual(self.client.get(url).status_code, 200, url)
 
     def test_deconnexion_par_lien(self):
@@ -120,6 +119,51 @@ class InscriptionFormationTests(TestCase):
         Profile.objects.create(user=self.user, name="alice")
         make_formation(self.formateur)
         self.assertEqual(self.client.get(reverse("profile")).status_code, 200)
+
+
+class ConnexionErroneeTests(TestCase):
+    def test_mauvais_mot_de_passe(self):
+        """L'accès est refusé et un message explique pourquoi."""
+        User.objects.create_user("dora", "dora@test.tn", "MotDePasse-Test-321")
+        r = self.client.post(reverse("login"), {"username": "dora", "password": "faux"})
+        self.assertContains(r, "Identifiant ou mot de passe incorrect")
+        self.assertNotIn("_auth_user_id", self.client.session)
+
+
+class DroitsAdministrateurTests(TestCase):
+    """Seul un administrateur gère les formations et les formateurs."""
+
+    def setUp(self):
+        self.formateur = Formateur.objects.create(nom="Gharbi", prenom="Ali")
+        self.formation = make_formation(self.formateur)
+        self.urls = [
+            reverse("create_formation"),
+            reverse("update_formation", args=[self.formation.slug]),
+            reverse("delete_formation", args=[self.formation.slug]),
+            reverse("formateur-list"),
+            reverse("formateur-create"),
+            reverse("formateur-update", args=[self.formateur.pk]),
+            reverse("formateur-delete", args=[self.formateur.pk]),
+        ]
+
+    def test_acces_refuse_aux_non_administrateurs(self):
+        for url in self.urls:   # visiteur : renvoyé vers la connexion
+            for r in (self.client.get(url), self.client.post(url)):
+                self.assertEqual(r.status_code, 302, url)
+                self.assertIn(reverse("login"), r["Location"], url)
+        self.client.force_login(User.objects.create_user("eve", password="MotDePasse-Test-654"))
+        for url in self.urls:   # participant connecté : accès interdit
+            for r in (self.client.get(url), self.client.post(url)):
+                self.assertEqual(r.status_code, 403, url)
+        self.assertTrue(Formation.objects.filter(pk=self.formation.pk).exists())
+        self.assertTrue(Formateur.objects.filter(pk=self.formateur.pk).exists())
+
+    def test_acces_autorise_a_l_administrateur(self):
+        self.client.force_login(User.objects.create_user("adm", password="MotDePasse-Test-987", is_staff=True))
+        for url in self.urls:
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+        self.client.post(reverse("delete_formation", args=[self.formation.slug]))
+        self.assertFalse(Formation.objects.filter(pk=self.formation.pk).exists())
 
 
 class ProfilAdministrateurTests(TestCase):

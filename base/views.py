@@ -3,13 +3,20 @@ from .models import Formation,Participant,Profile,Activity,Notification,Formateu
 from .forms import UserRegisterForm,ProfileForm,FormationForm
 from django.contrib.auth.decorators import login_required
 from django.views.generic import ListView,DetailView,CreateView,UpdateView,DeleteView
-from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.mixins import LoginRequiredMixin,UserPassesTestMixin
 from django.contrib import messages
 from django.urls import reverse,reverse_lazy
 from django.contrib.auth.models import User
 import datetime
 from django.contrib.auth import login,authenticate
 from random import sample
+
+
+class StaffRequiredMixin(LoginRequiredMixin,UserPassesTestMixin):
+    """Page réservée aux administrateurs : un visiteur est renvoyé vers la connexion,
+    un participant connecté reçoit une erreur 403. Cacher les boutons ne suffit pas."""
+    def test_func(self):
+        return self.request.user.is_staff
 
 
 class FormationListView(ListView):
@@ -40,7 +47,7 @@ class FormationDetailView(DetailView):
     context_object_name = "formation"
 
 
-class FormationCreateView(LoginRequiredMixin,CreateView):
+class FormationCreateView(StaffRequiredMixin,CreateView):
     form_class = FormationForm
     template_name = "base/create_formation.html"
     queryset = Formation.objects.none()
@@ -49,7 +56,7 @@ class FormationCreateView(LoginRequiredMixin,CreateView):
         # Set the user as the currently authenticated user
         form.instance.user = self.request.user
         return super().form_valid(form)
-class FormationUpdate(UpdateView):
+class FormationUpdate(StaffRequiredMixin,UpdateView):
     model = Formation
     fields = ("name","num_salle","domaine","description","date_debut","horraire_debut","date_fin","formateur","max_places","image")
     template_name = "base/update_formation.html"    
@@ -62,7 +69,7 @@ class FormationUpdate(UpdateView):
         form.instance.user = self.request.user
         return super().form_valid(form)
 
-class FormationDelete(DeleteView):
+class FormationDelete(StaffRequiredMixin,DeleteView):
     model = Formation
     template_name = "base/delete_formation.html"
     def get_success_url(self):
@@ -179,24 +186,24 @@ def formation_detail(request,slug):
     return render(request, 'base/detail2.html',context)
 
 #CRUD for formateur models
-class FormateurListView(ListView):
+class FormateurListView(StaffRequiredMixin,ListView):
     model = Formateur
     template_name = 'base/formateur_list.html'
     context_object_name = 'formateurs'
 
-class FormateurCreateView(CreateView):
+class FormateurCreateView(StaffRequiredMixin,CreateView):
     model = Formateur
     fields = ['nom','prenom','email','domaine','image']
     template_name = 'base/formateur_create.html'
     def get_success_url(self):
         return reverse_lazy('formateur-list')
-class FormateurUpdateView(UpdateView):
+class FormateurUpdateView(StaffRequiredMixin,UpdateView):
     model = Formateur
     fields = ['nom','prenom','email','image']
     template_name = 'base/formateur_update.html'
     def get_success_url(self):
         return reverse_lazy('formateur-list')
-class FormateurDeleteView(DeleteView):
+class FormateurDeleteView(StaffRequiredMixin,DeleteView):
     model = Formateur
     template_name = 'base/formateur_delete.html'
     def get_success_url(self):

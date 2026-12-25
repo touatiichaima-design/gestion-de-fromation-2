@@ -8,6 +8,9 @@
 
 <!-- Start wrapper-->
  <div id="wrapper">
+	{% if form.non_field_errors %}
+		<p class="alert alert-danger">Identifiant ou mot de passe incorrect. Veuillez réessayer.</p>
+	{% endif %}
 	{% if form.errors %}
 	{% for field in form %}
 		{% for error in field.errors %}
